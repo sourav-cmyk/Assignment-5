@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DevBoard</title>
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --card:#f1f5fb;
+      --muted:#9aa3c7;
+      --accent:#5b3bff;
+      --accent-2:#6e53ff;
+      --white:#ffffff;
+      --panel:#eef3fb;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;color:#0f172a;background:var(--bg);}
+    .container{max-width:1240px;margin:28px auto;padding:18px}
+
+    /* Top bar */
+    .topbar{display:flex;align-items:center;justify-content:space-between;background:transparent;padding:12px 18px;border-radius:10px}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo .mark{width:42px;height:42px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    .logo h1{font-size:18px;margin:0}
+    .top-actions{display:flex;align-items:center;gap:12px}
+    .badge{background:var(--white);padding:8px 12px;border-radius:18px;box-shadow:0 6px 18px rgba(95,80,255,0.06);display:flex;gap:10px;align-items:center}
+
+    /* main layout */
+    .main{display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:18px}
+    .left{background:transparent;padding:12px;border-radius:12px}
+    .panel-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+
+    /* top cards */
+    .small-card{background:var(--panel);padding:18px;border-radius:12px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 6px 18px rgba(97,84,255,0.05)}
+    .big-banner{grid-column:span 1;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;padding:18px;border-radius:12px;display:flex;align-items:center;justify-content:center;min-height:64px}
+
+    /* tasks grid */
+    .tasks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+    .task-card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 14px rgba(15,23,42,0.04);min-height:170px;display:flex;flex-direction:column;justify-content:space-between}
+    .task-meta{font-size:12px;color:var(--muted);background:rgba(15,23,42,0.03);display:inline-block;padding:6px 10px;border-radius:12px}
+    .task-title{font-weight:700;margin:8px 0 6px}
+    .task-desc{font-size:13px;color:#8b95b2;background:rgba(12,18,45,0.03);padding:10px;border-radius:8px}
+    .task-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+    .deadline{font-size:13px;color:#556088}
+    .btn{background:var(--accent);color:white;padding:8px 14px;border-radius:10px;border:none;cursor:pointer;box-shadow:0 6px 18px rgba(91,59,255,0.18)}
+
+    /* right column */
+    .right{background:var(--panel);padding:18px;border-radius:12px;height:640px}
+    .activity{font-weight:600;margin-bottom:12px}
+    .clear-btn{background:var(--accent);color:white;padding:8px 12px;border-radius:8px;border:none;cursor:pointer}
+
+    /* footer spacing */
+    @media (max-width:1100px){
+      .panel-row{grid-template-columns:1fr;}
+      .tasks{grid-template-columns:repeat(2,1fr)}
+      .main{grid-template-columns:1fr}
+      .right{order:2}
+    }
+    @media (max-width:650px){
+      .tasks{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="logo">
+        <div class="mark">D</div>
+        <div>
+          <h1>DevBoard</h1>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div class="badge">✅ <span style="font-weight:700;margin-left:6px">23</span></div>
+        <div style="width:48px;height:48px;border-radius:50%;background:conic-gradient(from 200deg,#6e53ff,#b48bff);"></div>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="left">
+        <div class="panel-row">
+          <div class="small-card">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="background:#eef3fb;padding:10px;border-radius:18px">✔️</div>
+              <div>
+                <div style="font-size:13px;color:var(--muted)">Task Assigned</div>
+                <div style="font-weight:800;font-size:18px;margin-top:6px">6</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="big-banner">
+            <div style="font-size:18px;font-weight:700">Discover Something New Today!</div>
+          </div>
+
+          <div class="small-card" style="display:flex;align-items:center;justify-content:center">
+            <div style="text-align:center;color:var(--muted)">
+              <div style="font-weight:700">Tue Feb 25 2025</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tasks">
+          <!-- card 1 -->
+          <div class="task-card">
+            <div>
+              <div class="task-meta">Shop Ease</div>
+              <div class="task-title">Fix Mobile Button Issue</div>
+              <div class="task-desc">A card component has a figure, a body part, and inside body there are title and actions parts</div>
+            </div>
+            <div class="task-bottom">
+              <div>
+                <div style="font-size:12px;color:var(--muted)">Deadline</div>
+                <div class="deadline">21 March 2025</div>
+              </div>
+              <button class="btn">Completed</button>
+            </div>
+          </div>
+
+          <!-- card 2 -->
+          <div class="task-card">
+            <div>
+              <div class="task-meta">Soft Pay</div>
+              <div class="task-title">Add Pay Success Modal</div>
+              <div class="task-desc">A card component has a figure, a body part, and inside body there are title and actions parts</div>
+            </div>
+            <div class="task-bottom">
+              <div>
+                <div style="font-size:12px;color:var(--muted)">Deadline</div>
+                <div class="deadline">25 March 2025</div>
+              </div>
+              <button class="btn">Completed</button>
+            </div>
+          </div>
+
+          <!-- card 3 -->
+          <div class="task-card">
+            <div>
+              <div class="task-meta">Meta</div>
+              <div class="task-title">Add new reaction 🙌</div>
+              <div class="task-desc">A card component has a figure, a body part, and inside body there are title and actions parts</div>
+            </div>
+            <div class="task-bottom">
+              <div>
+                <div style="font-size:12px;color:var(--muted)">Deadline</div>
+                <div class="deadline">31 March 2025</div>
+              </div>
+              <button class="btn">Completed</button>
+            </div>
+          </div>
+
+          <!-- card 4 -->
+          <div class="task-card">
+            <div>
+              <div class="task-meta">Programming Hero</div>
+              <div class="task-title">Fix Video Loading Issue</div>
+              <div class="task-desc">A card component has a figure, a body part, and inside body there are title and actions parts</div>
+            </div>
+            <div class="task-bottom">
+              <div>
+                <div style="font-size:12px;color:var(--muted)">Deadline</div>
+                <div class="deadline">21 March 2025</div>
+              </div>
+              <button class="btn">Completed</button>
+            </div>
+          </div>
+
+          <!-- card 5 -->
+          <div class="task-card">
+            <div>
+              <div class="task-meta">Google LLC</div>
+              <div class="task-title">Integrate AI search</div>
+              <div class="task-desc">A card component has a figure, a body part, and inside body there are title and actions parts</div>
+            </div>
+            <div class="task-bottom">
+              <div>
+                <div style="font-size:12px;color:var(--muted)">Deadline</div>
+                <div class="deadline">01 April 2025</div>
+              </div>
+              <button class="btn">Completed</button>
+            </div>
+          </div>
+
+          <!-- card 6 -->
+          <div class="task-card">
+            <div>
+              <div class="task-meta">Polygon Tech</div>
+              <div class="task-title">Review Ami Probashi Site</div>
+              <div class="task-desc">A card component has a figure, a body part, and inside body there are title and actions parts</div>
+            </div>
+            <div class="task-bottom">
+              <div>
+                <div style="font-size:12px;color:var(--muted)">Deadline</div>
+                <div class="deadline">5 May 2025</div>
+              </div>
+              <button class="btn">Completed</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="activity">Activity Log</div>
+        <button class="clear-btn">Clear History</button>
+        <div style="margin-top:18px;color:var(--muted)"> <!-- empty area like screenshot --></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Small interaction: toggle completed state text
+    document.querySelectorAll('.btn').forEach(b=>{
+      b.addEventListener('click',e=>{
+        b.disabled = true;
+        b.style.opacity = 0.9;
+        b.innerText = 'Completed';
+      })
+    })
+  </script>
+</body>
+</html>
